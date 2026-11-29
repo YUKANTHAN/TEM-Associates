@@ -435,3 +435,29 @@ a { color: inherit; text-decoration: none; }
   width: 1px;
   background: var(--border);
 }
+
+/* Final 5-column value card separators */
+.grid-4 > .value-card {
+  position: relative;
+}
+.grid-4 > .value-card:not(:nth-child(5n))::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: var(--border);
+}
+.grid-4 > .value-card:nth-child(5n)::after {
+  display: none;
+}
+.grid-4 > .value-card:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: var(--border);
+}
