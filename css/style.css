@@ -575,3 +575,30 @@ a { color: inherit; text-decoration: none; }
     display: none !important;
   }
 }
+/* === FIX: Only between cards, not after last === */
+@media (min-width: 1024px) {
+  .grid-4 > .value-card {
+    position: relative;
+  }
+  /* Separator BETWEEN cards (all except last) */
+  .grid-4 > .value-card:not(:last-child)::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: 16px !important;
+    bottom: 16px !important;
+    width: 1px !important;
+    background: var(--border) !important;
+    z-index: 1 !important;
+    display: block !important;
+  }
+  /* NO separator after last card */
+  .grid-4 > .value-card:last-child::after {
+    display: none !important;
+  }
+  /* Disable old border-right rules */
+  .grid-4 > .value-card {
+    border-right: none !important;
+    border-radius: var(--radius) !important;
+  }
+}
