@@ -608,3 +608,14 @@ a { color: inherit; text-decoration: none; }
     justify-self: center !important;
   }
 }
+/* Center logo images in sector-card for JV section */
+@media (min-width: 1024px) {
+  .grid-4 > .sector-card:has(img.sector-image[alt*=\"JV\"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .grid-4 > .sector-card:has(img.sector-image[alt*=\"JV\"]) > img.sector-image {
+    margin: 0 auto !important;
+  }
+}
