@@ -552,3 +552,26 @@ a { color: inherit; text-decoration: none; }
     display: none !important;
   }
 }
+/* === FORCE CLEAN 4-CARD GRID SEPARATORS === */
+@media (min-width: 1024px) {
+  /* Remove ALL pseudo-elements for value-card in 4-card grids */
+  .grid-4 > .value-card::after,
+  .grid-4 > .value-card::before {
+    display: none !important;
+  }
+  /* Only add separators between cards (not after last) */
+  .grid-4 > .value-card:not(:last-child)::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: 16px !important;
+    bottom: 16px !important;
+    width: 1px !important;
+    background: var(--border) !important;
+    z-index: 1 !important;
+  }
+  /* Ensure last card has NO separator */
+  .grid-4 > .value-card:last-child::after {
+    display: none !important;
+  }
+}
