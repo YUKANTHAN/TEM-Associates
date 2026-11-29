@@ -212,7 +212,7 @@ a { color: inherit; text-decoration: none; }
   gap: 1.5rem;
 }
 @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(5, 1fr); } }
 
 .sector-card {
   background: var(--surface);
@@ -404,6 +404,23 @@ a { color: inherit; text-decoration: none; }
   background: var(--border);
 }
 .grid-4 > .value-card:nth-child(4n)::after {
+  display: none;
+}
+.grid-4 > .value-card:last-child::after {
+  display: block;
+}
+
+/* Updated vertical separators for 5-column grid */
+.grid-4 > .value-card:not(:nth-child(5n))::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: var(--border);
+}
+.grid-4 > .value-card:nth-child(5n)::after {
   display: none;
 }
 .grid-4 > .value-card:last-child::after {
